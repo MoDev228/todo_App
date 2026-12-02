@@ -1,0 +1,14 @@
+name: Publish update
+
+on:
+  push:
+    branches: ['main']
+
+jobs:
+  publish_update:
+    name: Publish over-the-air update
+    type: update
+    environment: preview
+    params:
+      channel: preview
+      platform: android

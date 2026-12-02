@@ -56,10 +56,28 @@ npx eas-cli@latest build --platform android --profile preview
 
 The `preview` profile in `eas.json` produces an APK; `production` produces an app bundle.
 
+## Updates
+
+The app is configured for EAS Update:
+
+- `.eas/workflows/publish-update.yml` publishes an over-the-air update to the `preview` channel on every push to `main`.
+- The app downloads the update in the background and applies it the next time it is opened (close and reopen it twice after an update is published).
+
+One-time setup:
+
+1. Connect this GitHub repository to the Expo project.
+2. Install a build that includes the update runtime — the old APK cannot receive updates:
+   ```bash
+   npx eas-cli@latest build --platform android --profile preview
+   ```
+
+JavaScript, style, and asset changes can then ship over the air. Native changes (new native modules, permissions, config plugins, or SDK upgrades) still require a new build.
+
 ## Project structure
 
 ```
 App.js                    App shell, tabs, task editor state
+.eas/workflows/           EAS Workflow that publishes OTA updates
 src/
   components/             Reusable UI (task item, badges, editor, tabs)
   constants/tasks.js      Categories, priorities, reminders, filters

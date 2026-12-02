@@ -71,7 +71,7 @@ One-time setup:
    npx eas-cli@latest build --platform android --profile preview
    ```
 
-JavaScript, style, and asset changes can then ship over the air. Native changes (new native modules, permissions, config plugins, or SDK upgrades) still require a new build.
+JavaScript, style, and asset changes can then ship over the air. Native changes (new native modules, permissions, config plugins, or SDK upgrades) still require a new build — bump `expo.version` when they happen so old builds are not offered the new update.
 
 ## Project structure
 

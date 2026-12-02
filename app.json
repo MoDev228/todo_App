@@ -10,9 +10,8 @@
       "supportsTablet": true
     },
     "android": {
-      "permissions": [
-        "SCHEDULE_EXACT_ALARM"
-      ],
+      "package": "com.modev228.simpletodolist",
+      "permissions": ["SCHEDULE_EXACT_ALARM"],
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/android-icon-foreground.png",
@@ -31,6 +30,12 @@
           "enableRemoteNotifications": false
         }
       ]
-    ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "a5d9c2e1-08d0-410a-b5bb-dae5b5b417fd"
+      }
+    },
+    "owner": "modev228"
   }
 }
